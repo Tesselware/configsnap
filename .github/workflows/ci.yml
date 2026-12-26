@@ -1,0 +1,27 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore .\ConfigSnap.sln
+
+      - name: Build
+        run: dotnet build .\ConfigSnap.sln --configuration Release --no-restore
+
+      - name: Core tests
+        run: dotnet test .\tests\ConfigSnap.Core.Tests\ConfigSnap.Core.Tests.csproj --configuration Release --no-restore
+

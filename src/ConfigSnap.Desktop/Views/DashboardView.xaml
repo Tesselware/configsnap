@@ -1,0 +1,118 @@
+<UserControl x:Class="ConfigSnap.Desktop.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel>
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Style="{DynamicResource CardBorder}" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="Профили" Style="{DynamicResource OverlineText}" />
+                        <TextBlock Text="{Binding DetectedProfilesCount}" FontSize="30" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,8,0,2" />
+                        <TextBlock Text="{Binding DetectedProfilesText}" Style="{DynamicResource MutedText}" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{DynamicResource CardBorder}" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="Файлы" Style="{DynamicResource OverlineText}" />
+                        <TextBlock Text="{Binding TotalFilesText}" FontSize="30" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,8,0,2" />
+                        <TextBlock Text="найдено при проверке" Style="{DynamicResource MutedText}" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{DynamicResource CardBorder}" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="Объем" Style="{DynamicResource OverlineText}" />
+                        <TextBlock Text="{Binding TotalSizeText}" FontSize="30" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,8,0,2" />
+                        <TextBlock Text="локальных конфигураций" Style="{DynamicResource MutedText}" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="3" Style="{DynamicResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Последняя проверка" Style="{DynamicResource OverlineText}" />
+                        <TextBlock Text="{Binding LastScanText}" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,13,0,7" />
+                        <TextBlock Text="режим только чтения" Style="{DynamicResource MutedText}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.25*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Style="{DynamicResource CardBorder}" Margin="0,0,10,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="30" Height="30" CornerRadius="15" Background="{DynamicResource AccentBrush}" Margin="0,0,10,0">
+                                <TextBlock Text="✓" Foreground="{DynamicResource AccentTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" />
+                            </Border>
+                            <StackPanel>
+                                <TextBlock Text="Требует внимания" Style="{DynamicResource SectionTitleText}" />
+                                <TextBlock Text="Сводка по найденным путям" Style="{DynamicResource MutedText}" Margin="0,3,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock Text="{Binding AttentionMessage}" Style="{DynamicResource BodyText}" Margin="0,18,0,14" />
+                        <ProgressBar Height="5" Minimum="0" Maximum="100" Value="{Binding ProgressPercent, Mode=OneWay}" Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}" Foreground="{DynamicResource AccentBrush}" Background="{DynamicResource SurfaceElevated}" />
+                        <TextBlock Text="{Binding StatusMessage}" Style="{DynamicResource MutedText}" Margin="0,10,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{DynamicResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Режим только чтения" Style="{DynamicResource SectionTitleText}" />
+                        <TextBlock Text="ConfigSnap пока только проверяет локальные пути. Архивы и исходные файлы не изменяются." Style="{DynamicResource MutedText}" Margin="0,8,0,16" />
+                        <Border Background="{DynamicResource SurfaceElevated}" CornerRadius="8" Padding="12">
+                            <StackPanel>
+                                <TextBlock Text="Каталог программ" Style="{DynamicResource OverlineText}" />
+                                <TextBlock Text="{Binding Profiles.Count, StringFormat={}{0} профилей в каталоге}" Style="{DynamicResource BodyText}" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Style="{DynamicResource CardBorder}">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Профили программ" Style="{DynamicResource SectionTitleText}" />
+                            <TextBlock Text="Последние состояния после проверки" Style="{DynamicResource MutedText}" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="{Binding ScanButtonText}" Command="{Binding RunScanCommand}" Style="{DynamicResource PrimaryButton}" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Profiles}" Margin="0,16,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="40" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="34" Height="34" CornerRadius="17" Background="{DynamicResource SurfaceElevated}">
+                                        <TextBlock Text="{Binding Initials}" Style="{DynamicResource BodyText}" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="12,0,12,0">
+                                        <TextBlock Text="{Binding Name}" Style="{DynamicResource BodyText}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding PathSummary}" Style="{DynamicResource MutedText}" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                    <Border Grid.Column="2" Style="{DynamicResource StatusBadge}" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding StatusText}" Style="{DynamicResource StatusText}" />
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

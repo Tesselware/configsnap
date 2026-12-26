@@ -1,0 +1,67 @@
+[
+  {
+    "id": "visual-studio-code",
+    "name": "Visual Studio Code",
+    "publisher": "Microsoft",
+    "category": "Редакторы",
+    "description": "Профиль пользователя, расширения и рабочие настройки редактора.",
+    "paths": [
+      {
+        "label": "Профиль пользователя",
+        "path": "%APPDATA%\\Code\\User"
+      }
+    ]
+  },
+  {
+    "id": "windows-terminal",
+    "name": "Windows Terminal",
+    "publisher": "Microsoft",
+    "category": "Терминалы",
+    "description": "Профиль Windows Terminal и пользовательские параметры.",
+    "paths": [
+      {
+        "label": "LocalState",
+        "path": "%LOCALAPPDATA%\\Packages\\Microsoft.WindowsTerminal_8wekyb3d8bbwe\\LocalState"
+      }
+    ]
+  },
+  {
+    "id": "mozilla-firefox",
+    "name": "Mozilla Firefox",
+    "publisher": "Mozilla",
+    "category": "Браузеры",
+    "description": "Профили браузера и локальные настройки пользователя.",
+    "paths": [
+      {
+        "label": "Профили",
+        "path": "%APPDATA%\\Mozilla\\Firefox\\Profiles"
+      }
+    ]
+  },
+  {
+    "id": "powertoys",
+    "name": "Microsoft PowerToys",
+    "publisher": "Microsoft",
+    "category": "Утилиты",
+    "description": "Настройки модулей PowerToys в профиле текущего пользователя.",
+    "paths": [
+      {
+        "label": "Профиль PowerToys",
+        "path": "%LOCALAPPDATA%\\Microsoft\\PowerToys"
+      }
+    ]
+  },
+  {
+    "id": "notepad-plus-plus",
+    "name": "Notepad++",
+    "publisher": "Don Ho",
+    "category": "Редакторы",
+    "description": "Пользовательские настройки и список открытых документов.",
+    "paths": [
+      {
+        "label": "Профиль пользователя",
+        "path": "%APPDATA%\\Notepad++"
+      }
+    ]
+  }
+]

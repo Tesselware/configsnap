@@ -1,0 +1,19 @@
+# Build output
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+TestResults/
+
+# Release output
+release/publish/
+release/portable/
+release/installer/*.exe
+release/*.zip
+
+release/**/*.zip
+release/**/*.exe
+artifacts/**/*.zip
+artifacts/**/*.exe
+
