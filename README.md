@@ -1,4 +1,6 @@
 # ConfigSnap 0.1.0
+[Product page](https://tesselware.github.io/site/apps/configsnap/) · [Latest release](https://github.com/Tesselware/configsnap/releases/latest) · [Actions](https://github.com/Tesselware/configsnap/actions)
+
 
 ConfigSnap, локальный менеджер резервных копий настроек программ от Tesselware Labs. Релиз 0.1.0 выполняет безопасную проверку известных конфигурационных папок в режиме только чтения.
 
@@ -106,3 +108,4 @@ Portable ZIP появится в release\Tesselware-ConfigSnap-0.1.0-win-x64.zip
 ## Ограничения
 
 Результаты проверки живут в памяти до закрытия приложения. Каталог программ статический и хранится рядом с приложением. ConfigSnap 0.1.0 не создает каталог хранения и не обращается к сети.
+
