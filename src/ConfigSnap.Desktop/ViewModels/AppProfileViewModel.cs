@@ -25,6 +25,7 @@ public sealed class AppProfileViewModel : ObservableObject
     public string Publisher => Profile.Publisher;
     public string Category => Profile.Category;
     public string Description => Profile.Description;
+    public bool IsCustom => Profile.Id.StartsWith("custom-", StringComparison.OrdinalIgnoreCase);
     public string Initials => string.Concat(Profile.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => part[0])).ToUpperInvariant();
     public string ConfiguredPaths => string.Join("\n", Profile.Paths.Select(path => path.Path));
 

@@ -2,56 +2,37 @@
 
 ## Релиз 0.1.0
 
-- runnable WPF MVP
-- read-only scan flow
-- xUnit tests
-- portable ZIP packaging
-- Inno Setup source
-- visual QA report
+- WPF MVP
+- read-only scan
+- Fluent UI
+- portable ZIP и installer source
 
-## Сейчас
+## Релиз 0.2.0
 
-- WPF shell на .NET 8
-- навигация и Fluent-токены
-- русская локаль
-- светлая и темная тема
-- read-only сканирование известных путей
-- автономные core-тесты
-- архитектура, UX и threat model
+- SQLite persistence
+- пользовательские профили
+- snapshot ZIP и manifest
+- SHA-256 hashes
+- restore preview
+- safety snapshot и undo
+- retention settings
+- persisted jobs
+- xUnit integration tests
+- native folder picker
 
 ## Следующий этап
 
-- вынести строки в ресурсные файлы
-- добавить SQLite и миграции
-- сделать пользовательские профили программ
-- добавить include/exclude правила
-- сохранять историю read-only проверок
-- добавить кнопку отмены длительной проверки
-- расширить тесты симлинками, длинными путями и ошибками доступа
-
-## Этап снимков
-
-- manifest и версию схемы
-- preview состава снимка
-- создание архива во временном каталоге
-- проверка целостности после записи
-- хранение и правила retention
-- export снимка в отдельный файл
-
-## Этап восстановления
-
-- safety snapshot перед восстановлением
-- preview конфликтов
-- атомарная замена файлов
-- журнал результата
-- undo для каждой операции
-- обработка заблокированных файлов
+- include/exclude glob rules
+- cancel button for long snapshot and restore jobs
+- import and export snapshot archive
+- better file-lock handling
+- restore report export
+- localized string resources
 
 ## Полировка
 
 - английская локализация
-- keyboard и screen reader QA
-- установщик и подпись
+- screen reader QA
 - Windows Task Scheduler
-- уведомления
-- сетевые пути после отдельного threat review
+- notifications
+- encrypted archives after a separate threat review

@@ -6,23 +6,37 @@
             <Border Style="{DynamicResource CardBorder}" Margin="0,0,0,14">
                 <StackPanel>
                     <TextBlock Text="Внешний вид" Style="{DynamicResource SectionTitleText}" />
-                    <TextBlock Text="Настройки применяются сразу и остаются локальными для этого сеанса." Style="{DynamicResource MutedText}" Margin="0,4,0,16" />
+                    <TextBlock Text="Настройки сохраняются в локальной базе ConfigSnap." Style="{DynamicResource MutedText}" Margin="0,4,0,16" />
                     <CheckBox Content="Темная тема" IsChecked="{Binding IsDarkTheme}" Foreground="{DynamicResource TextPrimary}" FontSize="14" />
+                    <CheckBox Content="Создавать safety snapshot перед восстановлением" IsChecked="{Binding CreateSafetySnapshots}" Foreground="{DynamicResource TextPrimary}" FontSize="14" Margin="0,12,0,0" />
                 </StackPanel>
             </Border>
             <Border Style="{DynamicResource CardBorder}" Margin="0,0,0,14">
                 <StackPanel>
                     <TextBlock Text="Хранилище" Style="{DynamicResource SectionTitleText}" />
-                    <TextBlock Text="Путь зарезервирован для будущих снимков. MVP не создает каталог и ничего в него не записывает." Style="{DynamicResource MutedText}" Margin="0,4,0,14" />
+                    <TextBlock Text="Снимки и база истории хранятся локально. Путь создается приложением при первом запуске." Style="{DynamicResource MutedText}" Margin="0,4,0,14" />
                     <Border Background="{DynamicResource SurfaceElevated}" CornerRadius="8" Padding="12">
                         <TextBlock Text="{Binding StoragePath}" Style="{DynamicResource BodyText}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
                     </Border>
+                    <TextBlock Text="{Binding DatabasePath, StringFormat={}База: {0}}" Style="{DynamicResource MutedText}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{DynamicResource CardBorder}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Хранение истории" Style="{DynamicResource SectionTitleText}" />
+                    <TextBlock Text="Старые обычные снимки удаляются после сохранения нового, safety snapshot сохраняются." Style="{DynamicResource MutedText}" Margin="0,4,0,12" />
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <TextBox Text="{Binding RetentionCountText, UpdateSourceTrigger=PropertyChanged}" Style="{DynamicResource TextInput}" Width="120" HorizontalAlignment="Left" />
+                        <TextBlock Grid.Column="1" Text="снимков" Style="{DynamicResource MutedText}" VerticalAlignment="Center" Margin="10,0,0,0" />
+                    </Grid>
+                    <Button Content="Сохранить настройки" Command="{Binding SaveSettingsCommand}" Style="{DynamicResource SubtleButton}" HorizontalAlignment="Left" Margin="0,14,0,0" />
                 </StackPanel>
             </Border>
             <Border Style="{DynamicResource CardBorder}">
                 <StackPanel>
                     <TextBlock Text="Безопасность" Style="{DynamicResource SectionTitleText}" />
-                    <TextBlock Text="Проверка только для чтения использует переменные профиля Windows и перечисляет файлы в известных папках. Нет операций записи, удаления, запуска процессов или сетевых запросов." Style="{DynamicResource MutedText}" Margin="0,4,0,0" />
+                    <TextBlock Text="Сканирование читает известные папки, а снимки записываются только в локальное хранилище ConfigSnap. Нет сетевых запросов, запуска процессов или удаления исходных файлов." Style="{DynamicResource MutedText}" Margin="0,4,0,0" />
                 </StackPanel>
             </Border>
         </StackPanel>

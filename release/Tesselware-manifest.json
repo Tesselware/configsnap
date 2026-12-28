@@ -1,21 +1,15 @@
 {
-  "brand": "Tesselware Labs",
-  "product": "12-configsnap",
-  "version": "0.1.0",
-  "platform": "win-x64",
-  "artifacts": [
+  "Brand": "Tesselware Labs",
+  "Product": "ConfigSnap",
+  "Version": "0.2.0",
+  "Platform": "win-x64",
+  "Artifacts": [
     {
-      "kind": "portable-zip",
-      "path": "release\\Tesselware-ConfigSnap-0.1.0-win-x64.zip",
-      "sha256": "CF8EB6EE54008C366CCE4EA7BCB04BB59A1B23BF6186B9B9D45BE3E11EA0C4EB",
-      "bytes": 102554
-    },
-    {
-      "kind": "installer-exe",
-      "path": "release\\installer\\Tesselware-ConfigSnap-0.1.0-win-x64-setup.exe",
-      "sha256": "6D658E584816B988B9AF1D7242EFF076F342139311F3EDD870267097CC1A4D9B",
-      "bytes": 2176054
+      "Kind": "portable-zip",
+      "Path": "release\\Tesselware-ConfigSnap-0.2.0-win-x64.zip",
+      "Sha256": "9BB6084ECD9D8132ADDA5163208CCC442A3B8B3F5EC01D29BD5C001DD3065882",
+      "Bytes": 1183225
     }
   ],
-  "generatedAt": "2026-12-26T04:08:58.1361300Z"
+  "GeneratedAtUtc": "2026-12-28T08:15:27.7441045Z"
 }

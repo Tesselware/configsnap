@@ -40,9 +40,9 @@ jobs:
       - name: Upload release artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Tesselware-ConfigSnap-0.1.0
+          name: Tesselware-ConfigSnap-0.2.0
           path: |
-            release/Tesselware-ConfigSnap-0.1.0-win-x64.zip
+            release/Tesselware-ConfigSnap-0.2.0-win-x64.zip
             release/installer/*.exe
           if-no-files-found: warn
 
@@ -50,6 +50,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            release/Tesselware-ConfigSnap-0.1.0-win-x64.zip
+            release/Tesselware-ConfigSnap-0.2.0-win-x64.zip
             release/installer/*.exe
           generate_release_notes: true
+

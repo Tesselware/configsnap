@@ -1,38 +1,44 @@
-# ConfigSnap 0.1.0
+# ConfigSnap 0.2.0
+
 [Product page](https://tesselware.github.io/site/apps/configsnap/) · [Latest release](https://github.com/Tesselware/configsnap/releases/latest) · [Actions](https://github.com/Tesselware/configsnap/actions)
 
+ConfigSnap, локальный менеджер резервных копий настроек программ от Tesselware Labs. Версия 0.2.0 хранит профили и историю в SQLite, создает ZIP-снимки и восстанавливает файлы через preview с safety snapshot.
 
-ConfigSnap, локальный менеджер резервных копий настроек программ от Tesselware Labs. Релиз 0.1.0 выполняет безопасную проверку известных конфигурационных папок в режиме только чтения.
-
-Tesselware это временный бренд студии. Фраза бренда звучит так: "Open-source tools for a calmer Windows".
+Фраза Tesselware Labs звучит так: "Open-source tools for a calmer Windows".
 
 ## Что входит в релиз
 
 - нативное WPF-приложение на .NET 8
-- Fluent-направление Windows 11
-- русский интерфейс
-- светлая и темная тема
-- каталог пяти известных программ
-- раскрытие %APPDATA% и %LOCALAPPDATA%
-- read-only сканирование путей
-- подсчет файлов и размера
-- лимит сканирования на путь
-- состояния загрузки, ошибок и отсутствующих папок
-- список операций текущего сеанса
-- клавиатурные сокращения
-- xUnit-тесты core-слоя
+- Fluent UI для Windows 11
+- русский интерфейс, светлая и темная тема
+- каталог известных программ и пользовательские профили
+- нативный выбор папки Windows
+- SQLite persistence в %LOCALAPPDATA%\Tesselware\ConfigSnap
+- история снимков и фоновых задач
+- ZIP-архивы с manifest и SHA-256
+- ограничения размера и количества файлов
+- preview восстановления
+- safety snapshot перед восстановлением
+- атомарная замена файлов и undo через safety snapshot
+- подтверждение удаления архивов
+- retention для обычных снимков
+- xUnit unit и integration tests
 - portable ZIP и исходник Inno Setup
 
-Архивы, расписания и восстановление в 0.1.0 не включены. Экран "Снимки" показывает эту границу явно.
+## Границы записи
+
+ConfigSnap записывает только базу, архивы и временные файлы в собственное локальное хранилище. Исходные конфигурационные файлы не меняются при создании снимка.
+
+Восстановление требует preview и подтверждения. Перед восстановлением по умолчанию создается safety snapshot. Пути внутри хранилища ConfigSnap и конфликтующие цели блокируются.
 
 ## Требования
 
 - Windows 11
-- .NET 8 Desktop Runtime для portable-сборки
+- .NET 8 Desktop Runtime для framework-dependent portable сборки
 - права обычного пользователя
-- доступ к локальным папкам, которые пользователь хочет проверить
+- доступ к папкам, которые пользователь добавляет в профиль
 
-Приложение не требует прав администратора и не делает сетевых запросов.
+Приложение не требует администратора и не делает сетевых запросов.
 
 ## Запуск из исходников
 
@@ -45,7 +51,7 @@ dotnet run --project .\src\ConfigSnap.Desktop\ConfigSnap.Desktop.csproj --config
 ## Тесты
 
 ~~~powershell
-dotnet test .\tests\ConfigSnap.Core.Tests\ConfigSnap.Core.Tests.csproj --configuration Release
+dotnet test .\ConfigSnap.sln --configuration Release
 ~~~
 
 ## Публикация и упаковка
@@ -56,56 +62,29 @@ powershell -ExecutionPolicy Bypass -File .\scripts\package.ps1
 powershell -ExecutionPolicy Bypass -File .\scripts\build-installer.ps1
 ~~~
 
-Portable ZIP появится в release\Tesselware-ConfigSnap-0.1.0-win-x64.zip.
+Portable ZIP появится в release\Tesselware-ConfigSnap-0.2.0-win-x64.zip.
 
-Если Inno Setup 6 доступен через iscc, скрипт также создает установщик в release\installer. Подробности находятся в installer\README.md.
+## Основные сценарии
 
-## Использование
-
-1. Откройте "Обзор".
-2. Нажмите "Проверить конфигурации" или Ctrl+R.
-3. Перейдите в "Программы", чтобы посмотреть найденные пути.
-4. Откройте "Задачи", чтобы увидеть результат операции.
-5. Переключите тему в "Настройки".
-
-Проверка перечисляет файлы, но не копирует, не удаляет и не перезаписывает их.
-
-## Структура
-
-~~~text
-12-configsnap/
-├─ src/
-│  ├─ ConfigSnap.Core/
-│  └─ ConfigSnap.Desktop/
-├─ tests/
-│  └─ ConfigSnap.Core.Tests/
-├─ docs/
-│  ├─ architecture.md
-│  ├─ ux-ui.md
-│  ├─ threat-model.md
-│  └─ visual-qa.md
-├─ scripts/
-├─ installer/
-├─ release/
-├─ .github/workflows/
-├─ ConfigSnap.sln
-├─ Directory.Build.props
-├─ LICENSE
-├─ PRIVACY.md
-└─ ROADMAP.md
-~~~
+1. Откройте "Программы" и добавьте профиль через "Добавить профиль".
+2. Запустите проверку Ctrl+R.
+3. Нажмите "Создать снимок" и подтвердите название.
+4. Откройте "Снимки", выберите "Восстановить" и изучите preview.
+5. Подтвердите восстановление с safety snapshot.
+6. Для undo откройте созданный safety snapshot и восстановите его.
+7. Настройте retention и safety snapshot в "Настройки".
 
 ## Документы
 
-- docs/architecture.md описывает слои, данные и системные API
-- docs/ux-ui.md описывает Fluent UI, состояния, темы и клавиатуру
-- docs/threat-model.md фиксирует безопасные границы MVP
-- docs/visual-qa.md содержит фактический runtime smoke-check
+- docs/architecture.md описывает слои, SQLite, snapshots и restore flow
+- docs/ux-ui.md описывает Fluent UI, диалоги и состояния
+- docs/threat-model.md фиксирует границы записи и восстановления
+- docs/visual-qa.md содержит runtime smoke-check и ограничения DPI
 - installer/README.md описывает portable и installer-сценарии
 - PRIVACY.md содержит privacy note
+- RELEASE_NOTES_0.2.0.md перечисляет изменения релиза
 - LICENSE содержит MIT License
 
 ## Ограничения
 
-Результаты проверки живут в памяти до закрытия приложения. Каталог программ статический и хранится рядом с приложением. ConfigSnap 0.1.0 не создает каталог хранения и не обращается к сети.
-
+Планировщик Windows, облачные хранилища, шифрование архивов и английская локализация пока не включены. Снимки ограничены 1 500 файлами и 200 МБ на каждое правило пути.

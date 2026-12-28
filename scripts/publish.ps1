@@ -11,7 +11,7 @@ $ErrorActionPreference = 'Stop'
 $scriptDirectory = Split-Path -Parent $MyInvocation.MyCommand.Path
 $repoRoot = Split-Path -Parent $scriptDirectory
 $project = Join-Path $repoRoot 'src\ConfigSnap.Desktop\ConfigSnap.Desktop.csproj'
-$version = '0.1.0'
+$version = '0.2.0'
 
 if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
     $OutputDirectory = Join-Path $repoRoot 'release\publish'
@@ -48,3 +48,4 @@ $metadata = [ordered]@{
 }
 $metadata | ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $OutputDirectory 'publish-metadata.json')
 Write-Host "Published files are in $OutputDirectory"
+

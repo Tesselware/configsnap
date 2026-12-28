@@ -1,4 +1,4 @@
-# Visual QA ConfigSnap 0.1.0
+# Visual QA ConfigSnap 0.2.0
 
 Проверка выполнена на Windows 11 в локальной среде проекта A:\20ads\12-configsnap.
 
@@ -13,7 +13,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\package.ps1
 Запускался portable exe из:
 
 ~~~text
-release\portable\Tesselware-ConfigSnap-0.1.0-win-x64\ConfigSnap.exe
+release\portable\Tesselware-ConfigSnap-0.2.0-win-x64\ConfigSnap.exe
 ~~~
 
 ## Проверенные состояния
@@ -22,7 +22,7 @@ release\portable\Tesselware-ConfigSnap-0.1.0-win-x64\ConfigSnap.exe
 
 - окно открывается с заголовком ConfigSnap · Tesselware Labs
 - в rail видны пять разделов
-- версия v0.1.0 отображается в footer
+- версия v0.2.0 отображается в footer
 - каталог из пяти профилей загружается без пустого экрана
 - основной CTA доступен после загрузки каталога
 - пустое состояние "Снимки" объясняет границу MVP
@@ -82,4 +82,15 @@ release\portable\Tesselware-ConfigSnap-0.1.0-win-x64\ConfigSnap.exe
 - добавлена корректная скрытая пустая state для списка задач после первой операции
 - исправлена русская формулировка статуса количества проблем
 - технические подписи read-only в пользовательских местах заменены на "только чтение"
-- версия в интерфейсе обновлена до 0.1.0
+- версия в интерфейсе обновлена до 0.2.0
+
+## 0.2.0 additions checked
+
+- release 0.2.0 builds with SQLite dependency restored from NuGet
+- local database is created at LocalAppData on first launch
+- dashboard exposes "Создать снимок"
+- Programs exposes "Добавить профиль" and per-profile "Снимок" actions
+- Settings exposes safety snapshot default and retention count
+- core integration tests cover create, preview, restore, undo and database round-trip
+
+The shared desktop screenshot helper can foreground a neighboring app. Runtime state was therefore checked with the process window title, native window screenshots when focused and the integration tests.

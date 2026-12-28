@@ -42,11 +42,11 @@
                     <Border Background="{DynamicResource SurfaceElevated}" CornerRadius="9" Padding="12">
                         <StackPanel>
                             <TextBlock Text="Состояние хранилища" Style="{DynamicResource OverlineText}" />
-                            <TextBlock Text="Локально · только чтение" Style="{DynamicResource BodyText}" Margin="0,4,0,0" />
+                            <TextBlock Text="Локально · без сети" Style="{DynamicResource BodyText}" Margin="0,4,0,0" />
                             <TextBlock Text="Без сетевых запросов" Style="{DynamicResource MutedText}" Margin="0,3,0,0" />
                         </StackPanel>
                     </Border>
-                    <TextBlock Text="v0.1.0" Style="{DynamicResource MutedText}" Margin="12,14,0,0" />
+                    <TextBlock Text="v0.2.0" Style="{DynamicResource MutedText}" Margin="12,14,0,0" />
                 </StackPanel>
 
                 <ListBox ItemsSource="{Binding NavigationItems}"
@@ -89,6 +89,7 @@
                             <TextBlock Text="{Binding StatusMessage}" Style="{DynamicResource MutedText}" MaxWidth="220" TextTrimming="CharacterEllipsis" />
                         </StackPanel>
                     </Border>
+                    <Button Content="Создать снимок" Command="{Binding RequestCreateSnapshotCommand}" CommandParameter="{Binding FirstAvailableProfile}" Style="{DynamicResource SubtleButton}" Margin="0,0,10,0" />
                     <Button Content="{Binding ScanButtonText}" Command="{Binding RunScanCommand}" Style="{DynamicResource PrimaryButton}" />
                 </StackPanel>
             </Grid>
@@ -108,4 +109,5 @@
         </Grid>
     </Grid>
 </Window>
+
 

@@ -2,7 +2,7 @@ param(
     [ValidateSet('Debug', 'Release')]
     [string] $Configuration = 'Release',
     [string] $RuntimeIdentifier = 'win-x64',
-    [string] $Version = '0.1.0'
+    [string] $Version = '0.2.0'
 )
 
 Set-StrictMode -Version Latest
@@ -47,3 +47,4 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host "Installer created in $outputDirectory"
+

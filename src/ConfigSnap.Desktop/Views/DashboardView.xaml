@@ -35,7 +35,7 @@
                     <StackPanel>
                         <TextBlock Text="Последняя проверка" Style="{DynamicResource OverlineText}" />
                         <TextBlock Text="{Binding LastScanText}" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,13,0,7" />
-                        <TextBlock Text="режим только чтения" Style="{DynamicResource MutedText}" />
+                         <TextBlock Text="конфигурации не меняются" Style="{DynamicResource MutedText}" />
                     </StackPanel>
                 </Border>
             </Grid>
@@ -63,8 +63,8 @@
                 </Border>
                 <Border Grid.Column="1" Style="{DynamicResource CardBorder}">
                     <StackPanel>
-                        <TextBlock Text="Режим только чтения" Style="{DynamicResource SectionTitleText}" />
-                        <TextBlock Text="ConfigSnap пока только проверяет локальные пути. Архивы и исходные файлы не изменяются." Style="{DynamicResource MutedText}" Margin="0,8,0,16" />
+                         <TextBlock Text="Безопасное локальное хранилище" Style="{DynamicResource SectionTitleText}" />
+                         <TextBlock Text="ConfigSnap проверяет локальные пути и создает ZIP-снимки в хранилище. Исходные файлы не меняются." Style="{DynamicResource MutedText}" Margin="0,8,0,16" />
                         <Border Background="{DynamicResource SurfaceElevated}" CornerRadius="8" Padding="12">
                             <StackPanel>
                                 <TextBlock Text="Каталог программ" Style="{DynamicResource OverlineText}" />

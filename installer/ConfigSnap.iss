@@ -3,11 +3,11 @@
 #define ProductExe "ConfigSnap.exe"
 
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+  #define AppVersion "0.2.0"
 #endif
 
 #ifndef SourceDir
-  #define SourceDir "..\release\portable\Tesselware-ConfigSnap-0.1.0-win-x64"
+  #define SourceDir "..\release\portable\Tesselware-ConfigSnap-0.2.0-win-x64"
 #endif
 
 #ifndef OutputDir
@@ -47,3 +47,4 @@ Filename: "{app}\{#ProductExe}"; Description: "Запустить ConfigSnap"; F
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}"
+

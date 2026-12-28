@@ -11,7 +11,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\package.ps1
 The ZIP is created at:
 
 ~~~text
-release\Tesselware-ConfigSnap-0.1.0-win-x64.zip
+release\Tesselware-ConfigSnap-0.2.0-win-x64.zip
 ~~~
 
 The portable package requires Windows 11 and the .NET 8 Desktop Runtime. Extract the ZIP to a writable folder and run ConfigSnap.exe.
@@ -27,7 +27,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build-installer.ps1
 The script always builds the portable ZIP. If Inno Setup 6 is available through iscc or its standard Windows installation paths, it also creates:
 
 ~~~text
-release\installer\Tesselware-ConfigSnap-0.1.0-win-x64-setup.exe
+release\installer\Tesselware-ConfigSnap-0.2.0-win-x64-setup.exe
 ~~~
 
 The installer uses a per-user path:
@@ -46,4 +46,4 @@ For an installed build, use Windows Settings or the Start menu uninstaller. For 
 
 - The Inno Setup compiler is optional and may be absent from a clean build machine.
 - The installer does not create a service, scheduled task or elevated component.
-- ConfigSnap 0.1.0 keeps scan results in memory and does not create a backup archive.
+- ConfigSnap 0.2.0 stores snapshots and history locally. It remains framework-dependent in the portable package.

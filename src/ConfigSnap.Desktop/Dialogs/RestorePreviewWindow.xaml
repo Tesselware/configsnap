@@ -1,0 +1,75 @@
+<Window x:Class="ConfigSnap.Desktop.Dialogs.RestorePreviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ConfigSnap.Desktop"
+        Title="Preview восстановления"
+        Width="760"
+        Height="620"
+        MinWidth="620"
+        MinHeight="480"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource AppBackground}"
+        Foreground="{DynamicResource TextPrimary}"
+        FontFamily="Segoe UI Variable">
+    <Window.Resources>
+        <local:RestoreChangeKindConverter x:Key="RestoreChangeKindConverter" />
+    </Window.Resources>
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock Text="Preview восстановления" Style="{DynamicResource PageTitleText}" FontSize="22" />
+            <TextBlock Text="{Binding ProfileName}" Style="{DynamicResource MutedText}" Margin="0,6,0,0" />
+        </StackPanel>
+        <Grid Grid.Row="1" Margin="0,20,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Style="{DynamicResource CardBorder}" Margin="0,0,8,0" Padding="12">
+                <StackPanel><TextBlock Text="Создать" Style="{DynamicResource OverlineText}" /><TextBlock Text="{Binding CreateCount}" FontSize="20" FontWeight="SemiBold" /></StackPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{DynamicResource CardBorder}" Margin="0,0,8,0" Padding="12">
+                <StackPanel><TextBlock Text="Заменить" Style="{DynamicResource OverlineText}" /><TextBlock Text="{Binding OverwriteCount}" FontSize="20" FontWeight="SemiBold" /></StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{DynamicResource CardBorder}" Margin="0,0,8,0" Padding="12">
+                <StackPanel><TextBlock Text="Без изменений" Style="{DynamicResource OverlineText}" /><TextBlock Text="{Binding UnchangedCount}" FontSize="20" FontWeight="SemiBold" /></StackPanel>
+            </Border>
+            <Border Grid.Column="3" Style="{DynamicResource CardBorder}" Padding="12">
+                <StackPanel><TextBlock Text="Конфликты" Style="{DynamicResource OverlineText}" /><TextBlock Text="{Binding ConflictCount}" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource ErrorBrush}" /></StackPanel>
+            </Border>
+        </Grid>
+        <Border Grid.Row="2" Style="{DynamicResource CardBorder}" Padding="0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Changes}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="14,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Kind, Converter={StaticResource RestoreChangeKindConverter}}" Style="{DynamicResource StatusText}" />
+                                <TextBlock Grid.Column="1" Text="{Binding TargetPath}" Style="{DynamicResource MutedText}" TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+        <StackPanel Grid.Row="3">
+            <CheckBox Content="Создать safety snapshot текущего состояния перед восстановлением" IsChecked="{Binding CreateSafetySnapshot}" Foreground="{DynamicResource TextPrimary}" Margin="0,18,0,0" />
+            <TextBlock Text="Safety snapshot позволит отменить восстановление отдельным действием." Style="{DynamicResource MutedText}" Margin="0,5,0,0" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+                <Button Content="Отмена" Style="{DynamicResource SubtleButton}" Click="OnCancel" Margin="0,0,10,0" />
+                <Button Content="Восстановить" Style="{DynamicResource PrimaryButton}" Click="OnRestore" IsEnabled="{Binding HasNoConflicts}" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
