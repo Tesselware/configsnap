@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Tesselware/.github/main/assets/tesselware-mark.svg" width="72" alt="Tesselware" />
+</p>
 # ConfigSnap 0.2.0
 
 [Product page](https://tesselware.github.io/site/apps/configsnap/) · [Latest release](https://github.com/Tesselware/configsnap/releases/latest) · [Actions](https://github.com/Tesselware/configsnap/actions)
